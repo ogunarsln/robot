@@ -4,9 +4,9 @@ project:
   version: 0.1.0
   language: C++17
   status: phase-1.5-plc-bootstrapped   # hw mapping + OPC UA client (connect/read/write/browse) live
-  origin: New project, kicked off 2026-05-11
-  owner_email: zzafercakar@gmail.com
-  github: https://github.com/zcakar/SMB-Q6R
+  origin: New project
+  owner_email: ogun.arslan@smbtechnics.com
+  github: https://github.com/ogunarsln/robot
 
 target_hardware:
   vendor: Shenzhen Lavichip Technology Co., Ltd
