@@ -1,5 +1,17 @@
 # SMB-Q6R — Claude Code Project Instructions
 
+## AI Hafıza Protokolü
+
+Her taze veya compact sonrası oturumda önce yalnızca
+`.ai/memory/SESSION_BRIEF.md` dosyasını oku. Görev için daha fazla bağlam
+gerekiyorsa `.ai/RULES.md` ve `.ai/INDEX.md` üzerinden ilgili mevcut belgeye
+git; büyük hafıza dosyalarını gereksiz yere tamamen okuma.
+
+Her anlamlı kod değişikliğinden sonra sırasıyla `SESSION_BRIEF.md`, `RULES.md`
+ve `CHANGELOG_MEMORY.md` dosyalarını güncelle. Teknik kararlar
+`.ai/memory/DECISIONS.md` içinde tutulur. UI değişikliğinden önce
+`.ai/skills/design/DESIGN.tr.md` okunur.
+
 > 6 eksen Fanuc 6R robot için CodeSys SMB-MAT-LC-C07 PLC tabanlı Teach Pendant arayüzü
 > Donanım: Lavichip HN00-09Q6 (Rockchip RK3568 + Ubuntu 20.04 + Qt 5.15.10 + PREEMPT_RT)
 

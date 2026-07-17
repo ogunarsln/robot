@@ -68,5 +68,17 @@
   "env": {
     "PENDANT_HOST": "192.168.1.245",
     "PENDANT_USER": "Tronlong"
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .ai/hooks/session_brief_inject.ps1"
+          }
+        ]
+      }
+    ]
   }
 }
