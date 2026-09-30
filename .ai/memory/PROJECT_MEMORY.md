@@ -7,21 +7,24 @@ okunmaz; sadece ihtiyac aninda ilgili bolumu okunur.
 
 - Proje: SMB-Q6R
 - Stack: C++17, CMake 3.16+, Qt 5.15/Qt Quick 2, open62541 OPC UA
-- Ana kaynak dizini: `src/` ve `qml/`
-- Build: `scripts/docker-build.sh`
+- Ana kaynak dizini: `PLC/` ve `Ekran/`
+- Build: `Ekran/scripts/build/docker-build.sh`
 - Run: `build-host/smb_q6r`
-- Host build: `scripts/host-build.sh`
+- Host build: `Ekran/scripts/build/host-build.sh`
 - Test: Ayri otomatik test paketi henuz yok.
 
 ## Dizin Haritasi
 
 ```text
-src/                 C++ uygulama ve donanim/PLC katmani
-qml/                 Qt Quick 2 arayuzu ve kaynaklari
-symbols/             PLC sembol haritasi
-tools/symbol-picker/ Sembol kesif ve secim araci
-scripts/             Build, deploy ve cihaz yonetimi
-vendor-demos/        Donanim referans uygulamalari
+PLC/backend/         OPC UA istemci katmani
+PLC/symbols/         PLC sembol haritasi
+PLC/tools/           PLC kesif ve sembol secim araclari
+PLC/scripts/         PLC ag ve sembol uretim betikleri
+Ekran/app/           Uygulama girisi ve QML bridge
+Ekran/hardware/      Pendant donanim denetleyicileri
+Ekran/ui/            Qt Quick sayfa ve bilesenleri
+Ekran/scripts/       Build, deploy ve cihaz yonetimi
+Ekran/reference/     Donanim referans uygulamalari
 docs/                Tasarim ve test belgeleri
 .ai/                 Proje baglami ve AI hafizasi
 ```
@@ -39,7 +42,7 @@ network veya cihaz I/O ile bloklanmaz.
 | `HwIo` | Cihaz dosyalarinin tek sahipli erisimi | Host'ta simulator fallback |
 | `PlcLink` | OPC UA connect/read/write/browse/subscribe | Worker QThread |
 | `DiagnosticsModel` | Donanim durumunu QML'e sunar | Qt model/sinyal katmani |
-| `qml/` | 1280x800 dokunmatik pendant UI | QuickControls2 kullanilmaz |
+| `Ekran/ui/` | 1280x800 dokunmatik pendant UI | QuickControls2 kullanilmaz |
 
 ## Entegrasyonlar
 

@@ -73,19 +73,21 @@ endif()
 
 # ---------- Sources ----------
 set(SMB_Q6R_SOURCES
-    src/main.cpp
-    src/hwio.cpp
-    src/led_controller.cpp
-    src/switch_monitor.cpp
-    src/buzzer_controller.cpp
-    src/backlight_controller.cpp
-    src/matrix_keys_monitor.cpp
-    src/diagnostics_model.cpp
-    src/plc_link.cpp
+    Ekran/app/main.cpp
+    Ekran/app/hwio.cpp
+    Ekran/app/diagnostics_model.cpp
+    Ekran/app/system_metrics.cpp
+    Ekran/ui/robot_3d_view.cpp
+    Ekran/hardware/led_controller.cpp
+    Ekran/hardware/switch_monitor.cpp
+    Ekran/hardware/buzzer_controller.cpp
+    Ekran/hardware/backlight_controller.cpp
+    Ekran/hardware/matrix_keys_monitor.cpp
+    PLC/backend/plc_link.cpp
 )
 
 set(SMB_Q6R_RESOURCES
-    qml/qml.qrc
+    Ekran/ui/qml.qrc
 )
 
 add_executable(smb_q6r
@@ -107,14 +109,20 @@ if(SMB_Q6R_OPCUA)
     target_compile_definitions(smb_q6r PRIVATE SMB_Q6R_HAS_OPCUA=1)
 endif()
 
-target_include_directories(smb_q6r PRIVATE src src/generated)
+target_include_directories(smb_q6r PRIVATE
+    Ekran/app
+    Ekran/hardware
+    Ekran/ui
+    PLC/backend
+    PLC/generated
+)
 
 # ---------- Vendor reference demos (optional) ----------
 # Build the seven vendor HWInterfaceDemo apps as side-by-side oracles. See
-# vendor-demos/CMakeLists.txt and .ai/PHASE1_TEST_PLAN.md.
+# Ekran/reference/vendor-demos/CMakeLists.txt and .ai/PHASE1_TEST_PLAN.md.
 option(SMB_Q6R_BUILD_VENDOR_DEMOS "Cross-compile vendor HWInterfaceDemo apps" ON)
-if(SMB_Q6R_BUILD_VENDOR_DEMOS AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/vendor-demos/CMakeLists.txt")
-    add_subdirectory(vendor-demos)
+if(SMB_Q6R_BUILD_VENDOR_DEMOS AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Ekran/reference/vendor-demos/CMakeLists.txt")
+    add_subdirectory(Ekran/reference/vendor-demos)
 endif()
 
 # ---------- Install ----------

@@ -1,0 +1,57 @@
+<RCC>
+    <qresource prefix="/qml">
+        <file alias="Main.qml">pages/NavigationShell.qml</file>
+        <file alias="TeachScreen.qml">pages/Main.qml</file>
+        <file alias="HomePage.qml">pages/HomePage.qml</file>
+        <file alias="JogPage.qml">pages/JogPage.qml</file>
+        <file alias="SettingsPage.qml">pages/SettingsPage.qml</file>
+        <file alias="flags/tr.svg">assets/flags/tr.svg</file>
+        <file alias="flags/gb.svg">assets/flags/gb.svg</file>
+        <file alias="PlaceholderPage.qml">pages/PlaceholderPage.qml</file>
+        <file alias="PlcPage.qml">pages/PlcPage.qml</file>
+        <file alias="NavigationDrawer.qml">components/NavigationDrawer.qml</file>
+        <file alias="RightToolDrawer.qml">components/RightToolDrawer.qml</file>
+        <file alias="ProgramMonitor.qml">components/ProgramMonitor.qml</file>
+        <file alias="ProgramSelector.qml">components/ProgramSelector.qml</file>
+        <file alias="AlarmEventBar.qml">components/AlarmEventBar.qml</file>
+        <file alias="RobotVisualizer.qml">components/RobotVisualizer.qml</file>
+        <file alias="CoordinateSystemSelector.qml">components/CoordinateSystemSelector.qml</file>
+        <file alias="JogControlPanel.qml">components/JogControlPanel.qml</file>
+        <file alias="JogParameterSlider.qml">components/JogParameterSlider.qml</file>
+        <file alias="LedTile.qml">components/LedTile.qml</file>
+        <file alias="Card.qml">components/Card.qml</file>
+        <file alias="ModePill.qml">components/ModePill.qml</file>
+        <file alias="DeadmanStage.qml">components/DeadmanStage.qml</file>
+        <file alias="PressButton.qml">components/PressButton.qml</file>
+        <file alias="KeyCell.qml">components/KeyCell.qml</file>
+        <file alias="SimulatorBezel.qml">simulator/SimulatorBezel.qml</file>
+        <file>generated/PlcSymbols.qml</file>
+        <file>generated/qmldir</file>
+    </qresource>
+    <qresource prefix="/fonts">
+        <file alias="DejaVuSans.ttf">fonts/DejaVuSans.ttf</file>
+        <file alias="DejaVuSans-Bold.ttf">fonts/DejaVuSans-Bold.ttf</file>
+    </qresource>
+    <qresource prefix="/robot">
+        <file alias="m20/00.stl">models/m20ia35m_lod/00_solid_00.stl</file>
+        <file alias="m20/01.stl">models/m20ia35m_lod/01_solid_01.stl</file>
+        <file alias="m20/02.stl">models/m20ia35m_lod/02_solid_02.stl</file>
+        <file alias="m20/03.stl">models/m20ia35m_lod/03_solid_03.stl</file>
+        <file alias="m20/04.stl">models/m20ia35m_lod/04_solid_04.stl</file>
+        <file alias="m20/05.stl">models/m20ia35m_lod/05_solid_05.stl</file>
+        <file alias="m20/06.stl">models/m20ia35m_lod/06_solid_06.stl</file>
+        <file alias="m20/07.stl">models/m20ia35m_lod/07_solid_07.stl</file>
+        <file alias="m20/08.stl">models/m20ia35m_lod/08_solid_08.stl</file>
+        <file alias="m20/09.stl">models/m20ia35m_lod/09_solid_09.stl</file>
+        <file alias="m20/10.stl">models/m20ia35m_lod/10_solid_10.stl</file>
+        <file alias="m20/11.stl">models/m20ia35m_lod/11_solid_11.stl</file>
+        <file alias="m20/12.stl">models/m20ia35m_lod/12_solid_12.stl</file>
+        <file alias="m20/13.stl">models/m20ia35m_lod/13_solid_13.stl</file>
+        <file alias="m20/14.stl">models/m20ia35m_lod/14_solid_14.stl</file>
+        <file alias="m20/15.stl">models/m20ia35m_lod/15_solid_15.stl</file>
+        <file alias="m20/16.stl">models/m20ia35m_lod/16_solid_16.stl</file>
+        <file alias="m20/17.stl">models/m20ia35m_lod/17_solid_17.stl</file>
+        <file alias="m20/18.stl">models/m20ia35m_lod/18_solid_18.stl</file>
+        <file alias="m20/19.stl">models/m20ia35m_lod/19_solid_19.stl</file>
+    </qresource>
+</RCC>

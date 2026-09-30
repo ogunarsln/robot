@@ -6,7 +6,10 @@
             "comment": "Host-side IntelliSense for the pendant C++ tree. Cross-compile happens inside Docker (scripts/docker-build.sh); paths below point at the host's Qt5 install so VSCode can resolve includes without the aarch64 sysroot. The picker tool builds against Qt6 — its compile_commands.json lives under build-host/symbol-picker/ once that build has run.",
             "includePath": [
                 "${workspaceFolder}/src",
-                "${workspaceFolder}/src/generated",
+                "${workspaceFolder}/Ekran/app",
+                "${workspaceFolder}/Ekran/hardware",
+                "${workspaceFolder}/PLC/backend",
+                "${workspaceFolder}/PLC/generated",
                 "/usr/include/x86_64-linux-gnu/qt5",
                 "/usr/include/x86_64-linux-gnu/qt5/QtCore",
                 "/usr/include/x86_64-linux-gnu/qt5/QtGui",

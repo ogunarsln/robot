@@ -1,8 +1,11 @@
 {
 	"folders": [
 		{
+			"name": "SMB-Q6R",
 			"path": "."
 		}
 	],
-	"settings": {}
+	"settings": {
+		"explorer.compactFolders": false
+	}
 }

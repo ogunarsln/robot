@@ -4,16 +4,19 @@
 
 ### Klasor Yapisi
 
-- `src/` - C++17 uygulama, donanim denetleyicileri ve OPC UA istemcisi
-- `qml/` - Qt Quick 2 arayuzu, kaynaklar ve gomulu fontlar
-- `symbols/` - Uretilen PLC sembol haritasi
-- `tools/symbol-picker/` - CodeSys/OPC UA sembol secme araci
-- `scripts/` - Host/cross build, deploy, ag ve cihaz kurulum betikleri
+- `PLC/` - OPC UA backend, sembol haritasi, symbol-picker ve PLC betikleri
+- `Ekran/app/` - Uygulama girisi, QML modeli ve donanim facade katmani
+- `Ekran/hardware/` - Pendant donanim denetleyicileri
+- `Ekran/ui/` - Qt Quick sayfalari, bilesenleri, simulator ve fontlar
+- `Ekran/scripts/` - Build, deploy ve cihaz yonetim betikleri
 - `docs/` - Tasarim ve test belgeleri
-- `vendor-demos/` - Donanim davranisini dogrulayan salt referans uygulamalar
+- `Ekran/reference/vendor-demos/` - Donanim davranisini dogrulayan salt referans uygulamalar
 
 ### Kod Organizasyonu
 
+- Yeni PLC haberlesme, sembol ve PLC arac calismalari `PLC/` altina kaydedilecek.
+- Yeni ekran, QML, pendant donanimi ve cihaz calismalari `Ekran/` altina kaydedilecek.
+- Proje kokune yeni kaynak veya calisma klasoru eklenmeyecek; kok sadece ortak build/config altyapisidir.
 - Is mantigi, UI ve altyapi katmanlari mumkun oldugunca ayrilacak.
 - Tekrar eden davranislar once mevcut yardimci/API/pattern icinde aranacak.
 - Yeni abstraction sadece gercek tekrar veya karmasayi azaltinca eklenecek.
@@ -28,16 +31,25 @@
 
 ## Build ve Test Kurali
 
-- Build: `scripts/docker-build.sh`
+- Build: `Ekran/scripts/build/docker-build.sh`
 - Run: `build-host/smb_q6r`
-- Host build: `scripts/host-build.sh`
+- Host build: `Ekran/scripts/build/host-build.sh`
 - Test: Ayri otomatik test paketi henuz yok; host veya ARM64 build ile dogrula.
-- Son build/test: AI hafiza entegrasyonu belge/hook degisikligidir; JSON ve hook smoke testi yapildi.
+- Son build/test: ARM64 RelWithDebInfo build/deploy, tek user service, tum HW aygitlari gercek modda, backlight yazma ve OPC UA Activated basarili (2026-09-30). PLC 192.168.1.2:4840; dogrulanmis servo feedback PLC_PRG.pw.Status. Fiziksel tus/mod/deadman gecisleri ve reboot henuz test edilmedi.
 
 Her anlamli degisiklikten sonra uygun build/test calistir. Calistirilamadiysa
 nedenini `SESSION_BRIEF.md` ve final cevapta belirt.
 
 ## Gelistirme Kurallari
+
+### GitHub Kaydi - Kullanici Tercihi (2026-09-30)
+
+- Kullanici bu projedeki her guncellemenin GitHub reposuna kaydedilmesini istedi.
+- Her anlamli guncelleme tamamlandiginda uygun dogrulamayi yap, ilgili kaynak/dokuman degisikliklerini commit et ve origin reposuna normal push yap. Yeniden onay isteme.
+- Hedef repo: https://github.com/ogunarsln/robot.git; mevcut ana dal main. Gizli bilgiler ve ignore edilen build/gecici dosyalari gonderme.
+- Uzak degisiklikleri once kontrol et; force push yapma. Push engellenirse yerel commit'i koru ve kullaniciya acikca bildir. Finalde commit ve push sonucunu belirt.
+
+2026-09-30 ek dogrulama: cihaz yeniden acilisinda autostart/udev/PLC reconnect gozlemlendi. Servis Qt 5.15.10 ve xcb_egl ortam degiskenlerini acikca tanimlamali; user-manager ortam aktarimina guvenmemeli. Son ekran ENABLE ON ve canli J1-J6 dogrulandi; fiziksel mod/tus/deadman gecis testi bekliyor.
 
 ### Yeni Ozellik Eklerken
 
@@ -72,6 +84,7 @@ nedenini `SESSION_BRIEF.md` ve final cevapta belirt.
 - [ ] Pendant/PLC heartbeat ve watchdog.
 - [ ] Baglanti kopmasinda exponential-backoff reconnect.
 - [ ] Fiziksel jog ve mode switch durumlarini PLC'ye aktar.
+- [x] Deadman surekli yoklama surumunu cihazda fiziksel olarak dogrula.
 
 ### Bekleyen Isler
 
@@ -83,5 +96,7 @@ nedenini `SESSION_BRIEF.md` ve final cevapta belirt.
 
 - [x] AI hafiza sistemi kuruldu.
 - [x] Faz 1 donanim diagnostigi ve Faz 1.5 OPC UA bootstrap tamamlandi.
+- [x] Kaydirilabilir, acilir/kapanir sol navigasyon ve temel ekran sayfalari olusturuldu.
+- [x] Ana Sayfaya kullanicinin STEP CAD verisinden uretilen etkilesimli robot goruntuleyici eklendi.
 
 

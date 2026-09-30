@@ -1,0 +1,20 @@
+[Unit]
+Description=SMB-Q6R Teach Pendant UI
+After=graphical-session.target
+
+[Service]
+Type=simple
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/Tronlong/.Xauthority
+Environment=LD_LIBRARY_PATH=/usr/lib/qt-5.15.10/lib:/usr/lib/qt-5.15.10/plugins/platform
+Environment=QT_QPA_PLATFORM=xcb
+Environment=QT_QPA_PLATFORM_PLUGIN_PATH=/usr/lib/qt-5.15.10/plugins
+Environment=QT_PLUGIN_PATH=/usr/lib/qt-5.15.10/plugins
+Environment=QML2_IMPORT_PATH=/usr/lib/qt-5.15.10/qml
+Environment=QT_XCB_GL_INTEGRATION=xcb_egl
+ExecStart=/home/Tronlong/smb-q6r/smb_q6r
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

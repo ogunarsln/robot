@@ -4,7 +4,7 @@
 # Requires:
 #   * Ubuntu host with `arm64` architecture enabled via dpkg --add-architecture
 #   * Packages: crossbuild-essential-arm64, qtbase5-dev:arm64, qtdeclarative5-dev:arm64
-#   * Run scripts/setup-host-cross-toolchain.sh once to install the above.
+#   * Run Ekran/scripts/build/setup-host-cross-toolchain.sh once.
 
 set(CMAKE_SYSTEM_NAME Linux)
 set(CMAKE_SYSTEM_PROCESSOR aarch64)

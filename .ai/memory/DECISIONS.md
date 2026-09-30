@@ -2,6 +2,36 @@
 
 Yeni teknik kararlar en uste eklenir.
 
+## 2026-09-30 - Servo geri bildirimi canli PLC sembolunden okunur
+
+- User service Qt 5.15.10 kutuphane/plugin/QML ve xcb_egl ortamlarini acik tanimlar; erken acilista XFCE ortam aktarimi gelmeden sistem Qt'sine dususu onler.
+- Mevcut PLC'de PLC_PRG.pw.Status Good Boolean, MC_Power_0.Status ise BadNodeIdUnknown donuyor. ENABLE ve fiziksel servo LED'leri pw.Status kullanir; okunamayan deger OFF sayilmaz, UI --- gosterir.
+- Matrix keypad ve rotary event aygitlari plugdev grubuna verilir; mevcut user service grubuyla reboot gerektirmeden erisim saglanir. Udev kurallari yeniden acilista izinleri korur.
+
+## 2026-07-20 - Robot gorseli gercek meshleri ozel OpenGL ile cizer
+
+- Baglam: Canvas geometrisi gercekci degildi; cihazda Qt3D/QtQuick3D modulleri bulunmuyor.
+- Secenekler: Statik render, ek Qt3D kutuphaneleri dagitmak veya Qt Quick icinde hafif ozel OpenGL renderer.
+- Karar: BSD lisansli ROS-Industrial M-6iB STL meshleri `QQuickFramebufferObject` ile cizilir.
+- Sonuc: Ek runtime kutuphanesi olmadan gercek geometri, kamera kontrolu ve J1-J6 eklem hiyerarsisi calisir.
+- Geri alma kosulu: Resmi M-6i CAD modeli edinilirse meshler ayni renderer arayuzu korunarak degistirilir.
+
+## 2026-07-20 - Robot gorseli PLC'den bagimsiz veri arayuzu kullanir
+
+- Baglam: Ana Sayfa gorseli istendi ancak PLC joint ve program sembolleri henuz kesinlesmedi.
+- Secenekler: Tahmini PLC sembollerine baglanmak veya J1-J6/program verisi icin bagimsiz QML ozellikleri tanimlamak.
+- Karar: FANUC M-6i gorseli ve program monitoru once bagimsiz arayuzle kuruldu; motor/surucu sistemi SMB olarak etiketlendi.
+- Sonuc: PLC tarafi tamamlaninca goruntu duzeni degismeden yalnizca veri baglantilari eklenecek.
+- Geri alma kosulu: Ogretme motoru farkli bir veri modeli gerektirirse arayuz ozellikleri adapter uzerinden donusturulecek.
+
+## 2026-07-20 - Navigasyon icerigin uzerine acilir
+
+- Baglam: 1280x800 pendant ekraninda sayfa alani korunmali ve menu her sayfadan erisilebilir olmali.
+- Secenekler: Icerigi daraltan sabit yan panel veya icerigin uzerine acilan panel.
+- Karar: Kapaliyken yalnizca menu dugmesini birakan, acikken icerigin uzerine gelen kaydirilabilir panel kullanildi.
+- Sonuc: Sayfalar tam ekran alanini korur ve yeni ekranlar tek model listesine eklenebilir.
+- Geri alma kosulu: Operator testinde bindirme kritik kontrolleri engellerse daralan sabit panel degerlendirilir.
+
 ## 2026-07-17 - Starter kit mevcut hafizayla birlestirildi
 
 - Baglam: Projede zaten ayrintili `.ai` belgeleri ve proje-ozel `CLAUDE.md` vardi.
@@ -21,3 +51,10 @@ Yeni teknik kararlar en uste eklenir.
 - Geri alma kosulu: TODO
 
 
+## 2026-07-20 - Robot CAD verisi ekranda optimize mesh olarak tutulur
+
+- Baglam: STEP montaji dogrudan Qt 5.12/OpenGL ES goruntuleyici tarafindan okunamiyor ve panelde akici calismasi gerekiyor.
+- Secenekler: STEP'i calisma aninda donusturmek veya build oncesi ekran-odakli STL parcalarina cevirmek.
+- Karar: STEP, tekrar kullanilabilir FreeCAD betigiyle 20 sadeletirilmis STL parcaya donusturulup QRC icine alindi.
+- Sonuc: Harici CAD kutuphanesi gerektirmeden ayrintili model panelde goruntuleniyor; kaynak STEP degisirse ayni betikle yeniden uretilebilir.
+- Geri alma kosulu: Eklem bazli kesin kinematik veya CAD yuzey renkleri gerekirse STEP montaj agacini koruyan glTF/DAE donusum hattina gecilir.
