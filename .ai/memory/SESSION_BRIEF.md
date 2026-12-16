@@ -5,6 +5,8 @@
 
 ## Aktif Durum
 
+2026-12-16: Tum koordinat modlarinda 3D gorunum tekrar acildi. ACS'de canli eklem pozisyonu kullanilir; diger modlarda son bilinen ACS durusu (yoksa sematik sifir durusu) "canli degil" etiketiyle gosterilir. Kartezyen degerler eklem acisi olarak kullanilmaz. Tum modlarda canli 3D icin PLC'den bagimsiz alti eksen pozisyonu gereklidir.
+
 2026-12-16: Koordinat sistemi gorunumu duzeltildi: ACS'de J1-J6 derece, MCS/WCS/TCS'de X/Y/Z mm ve A/B/C derece gosterilir. ACS disinda CurrentPosition.v 3D eklem acisi olarak kullanilmaz; canli veri gelene kadar --- gosterilir. ARM64 build ve pendant deploy basarili; dort mod ekran goruntuleri, aktif servis ve OPC UA baglantisi dogrulandi. Gercek eklem acilarini her modda gormek icin PLC'nin alti gercek eksen pozisyonunu OPC UA ile yayinlamasi ve ayri abonelik gerekir.
 
 2026-12-16: Kullanici 6DOF_Kin_Robot_23072026/Robotics_Jogging_2.project dosyasini guncel PLC projesi olarak dogruladi. PLC/Projects/Robotics_Jogging_2.project altina kopyalandi; SHA-256 ayniligi dogrulandi. Yalnizca dosya arsivleme yapildigi icin build/cihaz testi calistirilmadi.

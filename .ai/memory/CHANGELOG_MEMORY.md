@@ -3,6 +3,12 @@
 Yeni girisleri en uste ekle. Eski ve uzun detaylari `CHANGELOG_ARCHIVE.md`
 dosyasina tasi.
 
+## 2026-12-16 - Tum koordinatlarda 3D gorunum
+
+- 3D robot ACS disinda da gorunur. Son ACS eklem acilari varsa son durus; yoksa sematik sifir durusu gosterilir.
+- ACS disindaki 3D gorunum "canli degil" etiketi tasir; X/Y/Z/A/B/C eklem acilarina aktarilmaz.
+- Alttaki konum seridi secilen koordinat sistemine gore canli PLC degerlerini gostermeye devam eder.
+
 ## 2026-12-16 - Koordinat gorunumunde birimler ve kaynak ayrimi
 
 - `CurrentPosition.v` degerleri secili koordinat sistemine gore etiketlenir: ACS J1-J6 derece; MCS/WCS/TCS X/Y/Z mm, A/B/C derece.

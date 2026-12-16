@@ -2,6 +2,12 @@
 
 Yeni teknik kararlar en uste eklenir.
 
+## 2026-12-16 - ACS disinda 3D son poz onizlemesidir
+
+- Kullanici tum koordinat modlarinda 3D gorunum istedi. Bagimsiz eksen verisi olmadigi icin ACS'de alinan son eklem acilari saklanir.
+- MCS/WCS/TCS'de son ACS durusu gosterilir; henuz ACS verisi gelmediyse sematik sifir durusu kullanilir. Her iki halde de gorunum canli olmadigini belirtir.
+- PLC CurrentPosition.v kartezyen degerleri 3D eklem acisi olarak kullanilmaz.
+
 ## 2026-12-16 - Koordinat verisi eklem acisi degildir
 
 - `PLC_PRG.CurrentPosition.v`, `GroupJog2.CurrentPosition` cikisidir ve `iCoordSystem` secimine gore yorumlanir.

@@ -30,6 +30,8 @@ Rectangle {
     // GroupJog2.CurrentPosition is expressed in the selected coordinate system.
     // Its six values are joint angles only in ACS.
     property var positionValues: [0, 0, 0, 0, 0, 0]
+    property var lastAcsJointAngles: [0, 0, 0, 0, 0, 0]
+    property bool hasAcsJointAngles: false
     property bool robotDataLive: false
     property bool simulationRunning: false
     property int simulationStep: -1
@@ -58,6 +60,10 @@ Rectangle {
             page.positionValues = [Number(value[0]), Number(value[1]),
                                      Number(value[2]), Number(value[3]),
                                      Number(value[4]), Number(value[5])]
+            if (page.selectedCoordinateSystem === "ACS") {
+                page.lastAcsJointAngles = page.positionValues.slice(0)
+                page.hasAcsJointAngles = true
+            }
             page.robotDataLive = true
         }
     }

@@ -193,6 +193,9 @@ Rectangle {
                                         : [0, 0, 0, 0, 0, 0]
         coordinateSystem: shell.selectedCoordinateSystem
         live: homeLoader.item ? homeLoader.item.robotDataLive : false
+        lastAcsJointAngles: homeLoader.item ? homeLoader.item.lastAcsJointAngles
+                                            : [0, 0, 0, 0, 0, 0]
+        hasAcsJointAngles: homeLoader.item ? homeLoader.item.hasAcsJointAngles : false
         toolAxesVisible: shell.selectedCoordinateSystem === "TCS"
     }
 

@@ -6,8 +6,10 @@ Rectangle {
 
     property var positionValues: [0, 0, 0, 0, 0, 0]
     property string coordinateSystem: "ACS"
+    property var lastAcsJointAngles: [0, 0, 0, 0, 0, 0]
+    property bool hasAcsJointAngles: false
     readonly property var jointAngles: coordinateSystem === "ACS" && live
-                                       ? positionValues : [0, 0, 0, 0, 0, 0]
+                                       ? positionValues : lastAcsJointAngles
     property bool live: false
     property real cameraYaw: -28
     property real cameraPitch: 14
@@ -123,7 +125,6 @@ Rectangle {
 
     Robot3DView {
         id: meshRobot
-        visible: robot.coordinateSystem === "ACS" && robot.live
         anchors.left: parent.left; anchors.right: parent.right
         anchors.top: parent.top; anchors.bottom: jointStrip.top
         anchors.margins: 1
@@ -170,15 +171,15 @@ Rectangle {
     }
 
     Text {
-        anchors.centerIn: meshRobot
-        visible: !meshRobot.visible
-        width: meshRobot.width - 48
-        horizontalAlignment: Text.AlignHCenter
-        wrapMode: Text.WordWrap
-        text: !robot.live ? "PLC konumu bekleniyor"
-                          : "3D eklem görünümü yalnızca ACS konumunda gösterilir"
-        font.pixelSize: 18
-        color: "#64748b"
+        anchors.left: meshRobot.left; anchors.leftMargin: 12
+        anchors.top: meshRobot.top; anchors.topMargin: 12
+        visible: robot.coordinateSystem !== "ACS" || !robot.live
+        text: robot.hasAcsJointAngles ? "3D: son ACS duruşu (canlı değil)"
+                                      : "3D: şematik duruş (canlı değil)"
+        font.pixelSize: 12
+        font.bold: true
+        color: "#475569"
+        z: 2
     }
 
     Item {
