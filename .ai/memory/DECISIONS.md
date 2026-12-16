@@ -2,6 +2,11 @@
 
 Yeni teknik kararlar en uste eklenir.
 
+## 2026-12-16 - ACS Temel duzeni kullanici tercihine gore korunur
+
+- Temel sekmede Yol hizi, Yol ivmesi, Yol yavaslamasi, Yol jerk ve maks eklem hareketi bulunur.
+- Gelişmiş sekme eksen limit faktorlerini ve Halt yavaslamayi barindirir; faktorler 0 < deger <= 1 araliginda kalir.
+
 ## 2026-12-16 - ACS'de yol parametreleri gizlenmez
 
 - ACS Temel eksen limit faktorlerini, Gelişmiş ise PLC'deki paylasilan yol hiz/ivme/yavaslama, jerk ve halt yavaslama alanlarini gosterir.

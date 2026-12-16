@@ -265,58 +265,32 @@ Rectangle {
                 anchors.bottom: parent.bottom
 
                 JogParameterSlider {
-                    visible: panel.coordinateSystem === "ACS"
-                    width: parent.width; height: parent.height / 4
-                    label: panel.uiLanguage === "en" ? "Axis speed factor" : "Eksen hız faktörü"
-                    value: panel.velFactor
-                    minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
-                    onUserValueChanged: panel.parameterEdited("velFactor", value)
-                }
-                JogParameterSlider {
-                    visible: panel.coordinateSystem === "ACS"
-                    width: parent.width; height: parent.height / 4
-                    label: panel.uiLanguage === "en" ? "Axis accel. factor" : "Eksen ivme faktörü"
-                    value: panel.accFactor
-                    minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
-                    onUserValueChanged: panel.parameterEdited("accFactor", value)
-                }
-                JogParameterSlider {
-                    visible: panel.coordinateSystem === "ACS"
-                    width: parent.width; height: parent.height / 4
-                    label: panel.uiLanguage === "en" ? "Axis jerk factor" : "Eksen jerk faktörü"
-                    value: panel.jerkFactor
-                    minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
-                    onUserValueChanged: panel.parameterEdited("jerkFactor", value)
-                }
-                JogParameterSlider {
-                    visible: panel.coordinateSystem === "ACS"
-                    width: parent.width; height: parent.height / 4
-                    label: panel.uiLanguage === "en" ? "Max. joint travel" : "Maks. eklem hareketi"
-                    value: panel.maxAngularDistance
-                    minimumValue: 0.1; maximumValue: 360; stepSize: 0.1
-                    decimals: 1; unit: "°"
-                    onUserValueChanged: panel.parameterEdited("maxAngularDistance", value)
-                }
-                JogParameterSlider {
-                    visible: panel.coordinateSystem !== "ACS"
                     width: parent.width; height: parent.height / 5
-                    label: panel.uiLanguage === "en" ? "Velocity" : "Hız"; value: panel.velocity
-                    minimumValue: 1; maximumValue: 50; stepSize: 1; unit: "mm/s"
+                    label: panel.uiLanguage === "en" ? "Path velocity" : "Yol hızı"; value: panel.velocity
+                    minimumValue: 1; maximumValue: 50; stepSize: 1
+                    unit: panel.coordinateSystem === "ACS" ? "u/s" : "mm/s"
                     onUserValueChanged: panel.parameterEdited("velocity", value)
                 }
                 JogParameterSlider {
-                    visible: panel.coordinateSystem !== "ACS"
                     width: parent.width; height: parent.height / 5
-                    label: panel.uiLanguage === "en" ? "Acceleration" : "İvme"; value: panel.acceleration
-                    minimumValue: 10; maximumValue: 1000; stepSize: 10; unit: "mm/s²"
+                    label: panel.uiLanguage === "en" ? "Path acceleration" : "Yol ivmesi"; value: panel.acceleration
+                    minimumValue: 10; maximumValue: 1000; stepSize: 10
+                    unit: panel.coordinateSystem === "ACS" ? "u/s²" : "mm/s²"
                     onUserValueChanged: panel.parameterEdited("acceleration", value)
                 }
                 JogParameterSlider {
-                    visible: panel.coordinateSystem !== "ACS"
                     width: parent.width; height: parent.height / 5
-                    label: panel.uiLanguage === "en" ? "Deceleration" : "Yavaşlama"; value: panel.deceleration
-                    minimumValue: 10; maximumValue: 1000; stepSize: 10; unit: "mm/s²"
+                    label: panel.uiLanguage === "en" ? "Path deceleration" : "Yol yavaşlaması"; value: panel.deceleration
+                    minimumValue: 10; maximumValue: 1000; stepSize: 10
+                    unit: panel.coordinateSystem === "ACS" ? "u/s²" : "mm/s²"
                     onUserValueChanged: panel.parameterEdited("deceleration", value)
+                }
+                JogParameterSlider {
+                    visible: panel.coordinateSystem === "ACS"
+                    width: parent.width; height: parent.height / 5
+                    label: "Yol jerk"; value: panel.jerk
+                    minimumValue: 100; maximumValue: 50000; stepSize: 100; unit: "u/s³"
+                    onUserValueChanged: panel.parameterEdited("jerk", value)
                 }
                 JogParameterSlider {
                     visible: panel.coordinateSystem !== "ACS"
@@ -327,9 +301,11 @@ Rectangle {
                     onUserValueChanged: panel.parameterEdited("maxLinearDistance", value)
                 }
                 JogParameterSlider {
-                    visible: panel.coordinateSystem !== "ACS"
                     width: parent.width; height: parent.height / 5
-                    label: panel.uiLanguage === "en" ? "Max. Angular Distance" : "Maks. Açısal Mesafe"; value: panel.maxAngularDistance
+                    label: panel.coordinateSystem === "ACS"
+                           ? (panel.uiLanguage === "en" ? "Max. joint travel" : "Maks. eklem hareketi")
+                           : (panel.uiLanguage === "en" ? "Max. Angular Distance" : "Maks. Açısal Mesafe")
+                    value: panel.maxAngularDistance
                     minimumValue: 0.1; maximumValue: 360; stepSize: 0.1
                     decimals: 1; unit: "°"
                     onUserValueChanged: panel.parameterEdited("maxAngularDistance", value)
@@ -343,60 +319,33 @@ Rectangle {
                 anchors.bottom: parent.bottom
 
                 JogParameterSlider {
-                    visible: panel.coordinateSystem === "ACS"
+                    visible: panel.coordinateSystem !== "ACS"
                     width: parent.width; height: parent.height / 5
-                    label: panel.uiLanguage === "en" ? "Path velocity" : "Yol hızı"
-                    value: panel.velocity
-                    minimumValue: 1; maximumValue: 50; stepSize: 1; unit: "u/s"
-                    onUserValueChanged: panel.parameterEdited("velocity", value)
-                }
-                JogParameterSlider {
-                    visible: panel.coordinateSystem === "ACS"
-                    width: parent.width; height: parent.height / 5
-                    label: panel.uiLanguage === "en" ? "Path acceleration" : "Yol ivmesi"
-                    value: panel.acceleration
-                    minimumValue: 10; maximumValue: 1000; stepSize: 10; unit: "u/s²"
-                    onUserValueChanged: panel.parameterEdited("acceleration", value)
-                }
-                JogParameterSlider {
-                    visible: panel.coordinateSystem === "ACS"
-                    width: parent.width; height: parent.height / 5
-                    label: panel.uiLanguage === "en" ? "Path deceleration" : "Yol yavaşlaması"
-                    value: panel.deceleration
-                    minimumValue: 10; maximumValue: 1000; stepSize: 10; unit: "u/s²"
-                    onUserValueChanged: panel.parameterEdited("deceleration", value)
-                }
-                JogParameterSlider {
-                    width: parent.width; height: parent.height / 5
-                    label: panel.coordinateSystem === "ACS" ? "Yol jerk" : "Jerk"
+                    label: "Jerk"
                     value: panel.jerk
                     minimumValue: 100; maximumValue: 50000; stepSize: 100
-                    unit: panel.coordinateSystem === "ACS" ? "u/s³" : ""
                     onUserValueChanged: panel.parameterEdited("jerk", value)
                 }
                 JogParameterSlider {
-                    visible: panel.coordinateSystem !== "ACS"
-                    width: parent.width; height: parent.height / 5
+                    width: parent.width; height: parent.height / (panel.coordinateSystem === "ACS" ? 4 : 5)
                     label: panel.uiLanguage === "en" ? "Velocity Factor" : "Hız Faktörü"; value: panel.velFactor
                     minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
                     onUserValueChanged: panel.parameterEdited("velFactor", value)
                 }
                 JogParameterSlider {
-                    visible: panel.coordinateSystem !== "ACS"
-                    width: parent.width; height: parent.height / 5
+                    width: parent.width; height: parent.height / (panel.coordinateSystem === "ACS" ? 4 : 5)
                     label: panel.uiLanguage === "en" ? "Acceleration Factor" : "İvme Faktörü"; value: panel.accFactor
                     minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
                     onUserValueChanged: panel.parameterEdited("accFactor", value)
                 }
                 JogParameterSlider {
-                    visible: panel.coordinateSystem !== "ACS"
-                    width: parent.width; height: parent.height / 5
+                    width: parent.width; height: parent.height / (panel.coordinateSystem === "ACS" ? 4 : 5)
                     label: panel.uiLanguage === "en" ? "Jerk Factor" : "Jerk Faktörü"; value: panel.jerkFactor
                     minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
                     onUserValueChanged: panel.parameterEdited("jerkFactor", value)
                 }
                 JogParameterSlider {
-                    width: parent.width; height: parent.height / 5
+                    width: parent.width; height: parent.height / (panel.coordinateSystem === "ACS" ? 4 : 5)
                     label: panel.uiLanguage === "en" ? "Halt Deceleration" : "Halt Yavaşlama"; value: panel.haltDeceleration
                     minimumValue: 10; maximumValue: 50000; stepSize: 10
                     unit: panel.coordinateSystem === "ACS" ? "u/s²" : "mm/s²"

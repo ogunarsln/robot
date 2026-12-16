@@ -3,6 +3,12 @@
 Yeni girisleri en uste ekle. Eski ve uzun detaylari `CHANGELOG_ARCHIVE.md`
 dosyasina tasi.
 
+## 2026-12-16 - ACS temel yol dinamikleri geri alindi
+
+- Kullanici istegiyle ACS Temel sekmesine Yol hizi, Yol ivmesi, Yol yavaslamasi ve Yol jerk geri alindi; besinci satir maks eklem hareketi.
+- ACS Gelişmiş sekme eksen hiz/ivme/jerk faktorleri ve halt yavaslamayi gosterir.
+- ARM64 build/deploy ve cihazda iki sekmenin yerlesimi dogrulandi; parametre degerleri korunuyor, hareket komutu verilmedi.
+
 ## 2026-12-16 - ACS gelismis yol parametrelerini geri getir
 
 - ACS Gelişmiş sekmesine Yol hizi, Yol ivmesi, Yol yavaslamasi; mevcut Yol jerk ve Halt yavaslama ile birlikte eklendi. Birimler CODESYS'in genel u/s, u/s2, u/s3 tanimina gore gosterilir.
