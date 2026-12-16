@@ -2,6 +2,12 @@
 
 Yeni teknik kararlar en uste eklenir.
 
+## 2026-12-16 - ACS'de yol parametreleri gizlenmez
+
+- ACS Temel eksen limit faktorlerini, Gelişmiş ise PLC'deki paylasilan yol hiz/ivme/yavaslama, jerk ve halt yavaslama alanlarini gosterir.
+- Yol parametreleri eksen faktorleriyle karistirilmamasi icin "Yol" olarak etiketlenir ve genel [u] birimi kullanilir.
+- MaxAngularDistance PLC baslangic degeri 45 derecedir; pendant uzerindeki 5 derece canli ayari uygulama/PLC restartindan sonra kalici degildir.
+
 ## 2026-12-16 - ACS jog ayarinda eksen faktorleri temel kontroldur
 
 - CODESYS SMC_GroupJog2, ACS'de eksen dinamik limitleri ile VelFactor/AccFactor/JerkFactor'i ozellikle kritik sayar. Temel ACS ekrani bu faktorleri gosterir.

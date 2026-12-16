@@ -3,6 +3,12 @@
 Yeni girisleri en uste ekle. Eski ve uzun detaylari `CHANGELOG_ARCHIVE.md`
 dosyasina tasi.
 
+## 2026-12-16 - ACS gelismis yol parametrelerini geri getir
+
+- ACS Gelişmiş sekmesine Yol hizi, Yol ivmesi, Yol yavaslamasi; mevcut Yol jerk ve Halt yavaslama ile birlikte eklendi. Birimler CODESYS'in genel u/s, u/s2, u/s3 tanimina gore gosterilir.
+- Temel sekmedeki eksen faktorleri korunur; PLC parametre adresleri degismez.
+- ARM64 build ve cihaz ekran goruntusu dogrulandi. Restartta MaxAngularDistance PLC varsayilani 45 dereceye dondugu goruldu; canli deger 5 dereceye geri alindi, kalici PLC varsayilani degistirilmedi.
+
 ## 2026-12-16 - ACS jog dinamikleri
 
 - ACS temel ekrani hiz, ivme ve jerk icin PLC eksen limitlerine uygulanan faktorleri ve maks eklem hareketini gosterir.

@@ -343,24 +343,53 @@ Rectangle {
                 anchors.bottom: parent.bottom
 
                 JogParameterSlider {
+                    visible: panel.coordinateSystem === "ACS"
                     width: parent.width; height: parent.height / 5
-                    label: "Jerk"; value: panel.jerk
-                    minimumValue: 0; maximumValue: 50000; stepSize: 100
+                    label: panel.uiLanguage === "en" ? "Path velocity" : "Yol hızı"
+                    value: panel.velocity
+                    minimumValue: 1; maximumValue: 50; stepSize: 1; unit: "u/s"
+                    onUserValueChanged: panel.parameterEdited("velocity", value)
+                }
+                JogParameterSlider {
+                    visible: panel.coordinateSystem === "ACS"
+                    width: parent.width; height: parent.height / 5
+                    label: panel.uiLanguage === "en" ? "Path acceleration" : "Yol ivmesi"
+                    value: panel.acceleration
+                    minimumValue: 10; maximumValue: 1000; stepSize: 10; unit: "u/s²"
+                    onUserValueChanged: panel.parameterEdited("acceleration", value)
+                }
+                JogParameterSlider {
+                    visible: panel.coordinateSystem === "ACS"
+                    width: parent.width; height: parent.height / 5
+                    label: panel.uiLanguage === "en" ? "Path deceleration" : "Yol yavaşlaması"
+                    value: panel.deceleration
+                    minimumValue: 10; maximumValue: 1000; stepSize: 10; unit: "u/s²"
+                    onUserValueChanged: panel.parameterEdited("deceleration", value)
+                }
+                JogParameterSlider {
+                    width: parent.width; height: parent.height / 5
+                    label: panel.coordinateSystem === "ACS" ? "Yol jerk" : "Jerk"
+                    value: panel.jerk
+                    minimumValue: 100; maximumValue: 50000; stepSize: 100
+                    unit: panel.coordinateSystem === "ACS" ? "u/s³" : ""
                     onUserValueChanged: panel.parameterEdited("jerk", value)
                 }
                 JogParameterSlider {
+                    visible: panel.coordinateSystem !== "ACS"
                     width: parent.width; height: parent.height / 5
                     label: panel.uiLanguage === "en" ? "Velocity Factor" : "Hız Faktörü"; value: panel.velFactor
                     minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
                     onUserValueChanged: panel.parameterEdited("velFactor", value)
                 }
                 JogParameterSlider {
+                    visible: panel.coordinateSystem !== "ACS"
                     width: parent.width; height: parent.height / 5
                     label: panel.uiLanguage === "en" ? "Acceleration Factor" : "İvme Faktörü"; value: panel.accFactor
                     minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
                     onUserValueChanged: panel.parameterEdited("accFactor", value)
                 }
                 JogParameterSlider {
+                    visible: panel.coordinateSystem !== "ACS"
                     width: parent.width; height: parent.height / 5
                     label: panel.uiLanguage === "en" ? "Jerk Factor" : "Jerk Faktörü"; value: panel.jerkFactor
                     minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
@@ -369,7 +398,8 @@ Rectangle {
                 JogParameterSlider {
                     width: parent.width; height: parent.height / 5
                     label: panel.uiLanguage === "en" ? "Halt Deceleration" : "Halt Yavaşlama"; value: panel.haltDeceleration
-                    minimumValue: 10; maximumValue: 50000; stepSize: 10; unit: "mm/s²"
+                    minimumValue: 10; maximumValue: 50000; stepSize: 10
+                    unit: panel.coordinateSystem === "ACS" ? "u/s²" : "mm/s²"
                     onUserValueChanged: panel.parameterEdited("haltDeceleration", value)
                 }
             }

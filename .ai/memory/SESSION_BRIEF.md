@@ -5,6 +5,8 @@
 
 ## Aktif Durum
 
+2026-12-16: ACS Gelişmiş ekraninda eski Yol hizi/ivmesi/yavaslamasi, Yol jerk ve Halt yavaslama erisimi geri geldi; temel ekranda eksen faktorleri kaldi. Cihazda build/deploy ve ekran goruntusu dogrulandi. Uygulama restart sonrasi MaxAngularDistance PLC varsayilani 45 dereceye dondu; canli deger tekrar 5 dereceye ayarlandi. Kalici varsayilan PLC projesinde henuz degistirilmedi, PLC hareket komutu verilmedi.
+
 2026-12-16: ACS JOG temel parametreleri eksen hiz/ivme/jerk faktorleri ve maks eklem hareketi olarak duzenlendi; yaniltici mm/s etiketleri ACS temel ekrandan kaldirildi. Faktor girislerinde sifir engellendi (0.01..1). Slider value degisim geri beslemesi kaldirildi; ilk deployde ekranda beliren 1.00/360 degerleri onceki 0.20/5.0'a geri alindi ve sayfa yeniden acilarak korundugu dogrulandi. PLC jog hareket komutu verilmedi. Eksen bazli dinamik limitler henuz dogrulanmadi.
 
 2026-12-16: Tum koordinat modlarinda 3D gorunum tekrar acildi. ACS'de canli eklem pozisyonu kullanilir; diger modlarda son bilinen ACS durusu (yoksa sematik sifir durusu) "canli degil" etiketiyle gosterilir. Kartezyen degerler eklem acisi olarak kullanilmaz. Tum modlarda canli 3D icin PLC'den bagimsiz alti eksen pozisyonu gereklidir.
