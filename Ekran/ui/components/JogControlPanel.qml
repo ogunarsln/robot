@@ -151,7 +151,6 @@ Rectangle {
                 labelWidth: 94; valueBoxWidth: 74
                 label: "Hız"; value: panel.velocity
                 minimumValue: 1; maximumValue: 50; stepSize: 1; unit: "mm/s"
-                onValueChanged: panel.velocity = value
                 onUserValueChanged: panel.parameterEdited("velocity", value)
             }
             JogParameterSlider {
@@ -159,7 +158,6 @@ Rectangle {
                 labelWidth: 94; valueBoxWidth: 74
                 label: "İvme"; value: panel.acceleration
                 minimumValue: 10; maximumValue: 1000; stepSize: 10; unit: "mm/s²"
-                onValueChanged: panel.acceleration = value
                 onUserValueChanged: panel.parameterEdited("acceleration", value)
             }
             JogParameterSlider {
@@ -167,7 +165,6 @@ Rectangle {
                 labelWidth: 94; valueBoxWidth: 74
                 label: "Yavaşlama"; value: panel.deceleration
                 minimumValue: 10; maximumValue: 1000; stepSize: 10; unit: "mm/s²"
-                onValueChanged: panel.deceleration = value
                 onUserValueChanged: panel.parameterEdited("deceleration", value)
             }
             JogParameterSlider {
@@ -176,7 +173,6 @@ Rectangle {
                 label: "Maks. Doğrusal Mesafe"; value: panel.maxLinearDistance
                 minimumValue: 0.1; maximumValue: 500; stepSize: 0.1
                 decimals: 1; unit: "mm"
-                onValueChanged: panel.maxLinearDistance = value
                 onUserValueChanged: panel.parameterEdited("maxLinearDistance", value)
             }
             JogParameterSlider {
@@ -185,7 +181,6 @@ Rectangle {
                 label: "Maks. Açısal Mesafe"; value: panel.maxAngularDistance
                 minimumValue: 0.1; maximumValue: 360; stepSize: 0.1
                 decimals: 1; unit: "°"
-                onValueChanged: panel.maxAngularDistance = value
                 onUserValueChanged: panel.parameterEdited("maxAngularDistance", value)
             }
             }
@@ -199,31 +194,27 @@ Rectangle {
                     labelWidth: 78; valueBoxWidth: 74
                     label: "Jerk"; value: panel.jerk
                     minimumValue: 0; maximumValue: 50000; stepSize: 100; unit: ""
-                    onValueChanged: panel.jerk = value
                     onUserValueChanged: panel.parameterEdited("jerk", value)
                 }
                 JogParameterSlider {
                     width: parent.width; height: parent.height / 4
                     labelWidth: 78; valueBoxWidth: 74
                     label: "Hız Faktörü"; value: panel.velFactor
-                    minimumValue: 0; maximumValue: 1; stepSize: 0.01; decimals: 2
-                    onValueChanged: panel.velFactor = value
+                    minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
                     onUserValueChanged: panel.parameterEdited("velFactor", value)
                 }
                 JogParameterSlider {
                     width: parent.width; height: parent.height / 4
                     labelWidth: 78; valueBoxWidth: 74
                     label: "İvme Faktörü"; value: panel.accFactor
-                    minimumValue: 0; maximumValue: 1; stepSize: 0.01; decimals: 2
-                    onValueChanged: panel.accFactor = value
+                    minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
                     onUserValueChanged: panel.parameterEdited("accFactor", value)
                 }
                 JogParameterSlider {
                     width: parent.width; height: parent.height / 4
                     labelWidth: 78; valueBoxWidth: 74
                     label: "Jerk Faktörü"; value: panel.jerkFactor
-                    minimumValue: 0; maximumValue: 1; stepSize: 0.01; decimals: 2
-                    onValueChanged: panel.jerkFactor = value
+                    minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
                     onUserValueChanged: panel.parameterEdited("jerkFactor", value)
                 }
             }
@@ -274,40 +265,73 @@ Rectangle {
                 anchors.bottom: parent.bottom
 
                 JogParameterSlider {
+                    visible: panel.coordinateSystem === "ACS"
+                    width: parent.width; height: parent.height / 4
+                    label: panel.uiLanguage === "en" ? "Axis speed factor" : "Eksen hız faktörü"
+                    value: panel.velFactor
+                    minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
+                    onUserValueChanged: panel.parameterEdited("velFactor", value)
+                }
+                JogParameterSlider {
+                    visible: panel.coordinateSystem === "ACS"
+                    width: parent.width; height: parent.height / 4
+                    label: panel.uiLanguage === "en" ? "Axis accel. factor" : "Eksen ivme faktörü"
+                    value: panel.accFactor
+                    minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
+                    onUserValueChanged: panel.parameterEdited("accFactor", value)
+                }
+                JogParameterSlider {
+                    visible: panel.coordinateSystem === "ACS"
+                    width: parent.width; height: parent.height / 4
+                    label: panel.uiLanguage === "en" ? "Axis jerk factor" : "Eksen jerk faktörü"
+                    value: panel.jerkFactor
+                    minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
+                    onUserValueChanged: panel.parameterEdited("jerkFactor", value)
+                }
+                JogParameterSlider {
+                    visible: panel.coordinateSystem === "ACS"
+                    width: parent.width; height: parent.height / 4
+                    label: panel.uiLanguage === "en" ? "Max. joint travel" : "Maks. eklem hareketi"
+                    value: panel.maxAngularDistance
+                    minimumValue: 0.1; maximumValue: 360; stepSize: 0.1
+                    decimals: 1; unit: "°"
+                    onUserValueChanged: panel.parameterEdited("maxAngularDistance", value)
+                }
+                JogParameterSlider {
+                    visible: panel.coordinateSystem !== "ACS"
                     width: parent.width; height: parent.height / 5
                     label: panel.uiLanguage === "en" ? "Velocity" : "Hız"; value: panel.velocity
                     minimumValue: 1; maximumValue: 50; stepSize: 1; unit: "mm/s"
-                    onValueChanged: panel.velocity = value
                     onUserValueChanged: panel.parameterEdited("velocity", value)
                 }
                 JogParameterSlider {
+                    visible: panel.coordinateSystem !== "ACS"
                     width: parent.width; height: parent.height / 5
                     label: panel.uiLanguage === "en" ? "Acceleration" : "İvme"; value: panel.acceleration
                     minimumValue: 10; maximumValue: 1000; stepSize: 10; unit: "mm/s²"
-                    onValueChanged: panel.acceleration = value
                     onUserValueChanged: panel.parameterEdited("acceleration", value)
                 }
                 JogParameterSlider {
+                    visible: panel.coordinateSystem !== "ACS"
                     width: parent.width; height: parent.height / 5
                     label: panel.uiLanguage === "en" ? "Deceleration" : "Yavaşlama"; value: panel.deceleration
                     minimumValue: 10; maximumValue: 1000; stepSize: 10; unit: "mm/s²"
-                    onValueChanged: panel.deceleration = value
                     onUserValueChanged: panel.parameterEdited("deceleration", value)
                 }
                 JogParameterSlider {
+                    visible: panel.coordinateSystem !== "ACS"
                     width: parent.width; height: parent.height / 5
                     label: panel.uiLanguage === "en" ? "Max. Linear Distance" : "Maks. Doğrusal Mesafe"; value: panel.maxLinearDistance
                     minimumValue: 0.1; maximumValue: 500; stepSize: 0.1
                     decimals: 1; unit: "mm"
-                    onValueChanged: panel.maxLinearDistance = value
                     onUserValueChanged: panel.parameterEdited("maxLinearDistance", value)
                 }
                 JogParameterSlider {
+                    visible: panel.coordinateSystem !== "ACS"
                     width: parent.width; height: parent.height / 5
                     label: panel.uiLanguage === "en" ? "Max. Angular Distance" : "Maks. Açısal Mesafe"; value: panel.maxAngularDistance
                     minimumValue: 0.1; maximumValue: 360; stepSize: 0.1
                     decimals: 1; unit: "°"
-                    onValueChanged: panel.maxAngularDistance = value
                     onUserValueChanged: panel.parameterEdited("maxAngularDistance", value)
                 }
             }
@@ -322,35 +346,30 @@ Rectangle {
                     width: parent.width; height: parent.height / 5
                     label: "Jerk"; value: panel.jerk
                     minimumValue: 0; maximumValue: 50000; stepSize: 100
-                    onValueChanged: panel.jerk = value
                     onUserValueChanged: panel.parameterEdited("jerk", value)
                 }
                 JogParameterSlider {
                     width: parent.width; height: parent.height / 5
                     label: panel.uiLanguage === "en" ? "Velocity Factor" : "Hız Faktörü"; value: panel.velFactor
-                    minimumValue: 0; maximumValue: 1; stepSize: 0.01; decimals: 2
-                    onValueChanged: panel.velFactor = value
+                    minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
                     onUserValueChanged: panel.parameterEdited("velFactor", value)
                 }
                 JogParameterSlider {
                     width: parent.width; height: parent.height / 5
                     label: panel.uiLanguage === "en" ? "Acceleration Factor" : "İvme Faktörü"; value: panel.accFactor
-                    minimumValue: 0; maximumValue: 1; stepSize: 0.01; decimals: 2
-                    onValueChanged: panel.accFactor = value
+                    minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
                     onUserValueChanged: panel.parameterEdited("accFactor", value)
                 }
                 JogParameterSlider {
                     width: parent.width; height: parent.height / 5
                     label: panel.uiLanguage === "en" ? "Jerk Factor" : "Jerk Faktörü"; value: panel.jerkFactor
-                    minimumValue: 0; maximumValue: 1; stepSize: 0.01; decimals: 2
-                    onValueChanged: panel.jerkFactor = value
+                    minimumValue: 0.01; maximumValue: 1; stepSize: 0.01; decimals: 2
                     onUserValueChanged: panel.parameterEdited("jerkFactor", value)
                 }
                 JogParameterSlider {
                     width: parent.width; height: parent.height / 5
                     label: panel.uiLanguage === "en" ? "Halt Deceleration" : "Halt Yavaşlama"; value: panel.haltDeceleration
                     minimumValue: 10; maximumValue: 50000; stepSize: 10; unit: "mm/s²"
-                    onValueChanged: panel.haltDeceleration = value
                     onUserValueChanged: panel.parameterEdited("haltDeceleration", value)
                 }
             }

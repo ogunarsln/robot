@@ -5,6 +5,8 @@
 
 ## Aktif Durum
 
+2026-12-16: ACS JOG temel parametreleri eksen hiz/ivme/jerk faktorleri ve maks eklem hareketi olarak duzenlendi; yaniltici mm/s etiketleri ACS temel ekrandan kaldirildi. Faktor girislerinde sifir engellendi (0.01..1). Slider value degisim geri beslemesi kaldirildi; ilk deployde ekranda beliren 1.00/360 degerleri onceki 0.20/5.0'a geri alindi ve sayfa yeniden acilarak korundugu dogrulandi. PLC jog hareket komutu verilmedi. Eksen bazli dinamik limitler henuz dogrulanmadi.
+
 2026-12-16: Tum koordinat modlarinda 3D gorunum tekrar acildi. ACS'de canli eklem pozisyonu kullanilir; diger modlarda son bilinen ACS durusu (yoksa sematik sifir durusu) "canli degil" etiketiyle gosterilir. Kartezyen degerler eklem acisi olarak kullanilmaz. Tum modlarda canli 3D icin PLC'den bagimsiz alti eksen pozisyonu gereklidir.
 
 2026-12-16: Koordinat sistemi gorunumu duzeltildi: ACS'de J1-J6 derece, MCS/WCS/TCS'de X/Y/Z mm ve A/B/C derece gosterilir. ACS disinda CurrentPosition.v 3D eklem acisi olarak kullanilmaz; canli veri gelene kadar --- gosterilir. ARM64 build ve pendant deploy basarili; dort mod ekran goruntuleri, aktif servis ve OPC UA baglantisi dogrulandi. Gercek eklem acilarini her modda gormek icin PLC'nin alti gercek eksen pozisyonunu OPC UA ile yayinlamasi ve ayri abonelik gerekir.

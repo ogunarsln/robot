@@ -2,6 +2,13 @@
 
 Yeni teknik kararlar en uste eklenir.
 
+## 2026-12-16 - ACS jog ayarinda eksen faktorleri temel kontroldur
+
+- CODESYS SMC_GroupJog2, ACS'de eksen dinamik limitleri ile VelFactor/AccFactor/JerkFactor'i ozellikle kritik sayar. Temel ACS ekrani bu faktorleri gosterir.
+- Eksen limitleri ve surucu davranisi dogrulanmadan 0.2 faktorunun guvenli oldugu veya mutlak bir hiz/ivme ust siniri iddia edilmez.
+- PLC varsayilanlari korunur; ekran duzenlemesi hareket parametresi yazmaz.
+- Slider degeri yalniz PLC aboneliginden veya kullanici duzenlemesinden guncellenir; baslangic/binding degisiminde PLC'ye geri besleme olmaz.
+
 ## 2026-12-16 - ACS disinda 3D son poz onizlemesidir
 
 - Kullanici tum koordinat modlarinda 3D gorunum istedi. Bagimsiz eksen verisi olmadigi icin ACS'de alinan son eklem acilari saklanir.

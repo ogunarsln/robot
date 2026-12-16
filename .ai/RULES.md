@@ -35,7 +35,7 @@
 - Run: `build-host/smb_q6r`
 - Host build: `Ekran/scripts/build/host-build.sh`
 - Test: Ayri otomatik test paketi henuz yok; host veya ARM64 build ile dogrula.
-- Son build/test: 2026-12-16 ARM64 RelWithDebInfo build ve pendant deploy basarili. ACS/MCS/WCS/TCS konum etiketleri cihaz ekraninda dogrulandi; servis active, OPC UA Activated ve yeni QML hatasi yok. PLC hareket komutu verilmedi. Diger modlarda 3D son ACS durusu/sematik durus olarak acildi; canli 3D icin bagimsiz PLC eksen sembolleri bekleniyor.
+- Son build/test: 2026-12-16 ARM64 RelWithDebInfo build ve pendant deploy basarili. ACS JOG temel ekrani eksen faktorlerini one cikarir; PLC eksen dinamik limitleri dogrulanmadan sayisal guvenli ust limit verilmez. PLC hareket komutu verilmedi. Diger modlarda 3D son ACS durusu/sematik durus olarak acik; canli 3D icin bagimsiz PLC eksen sembolleri bekleniyor.
 
 Her anlamli degisiklikten sonra uygun build/test calistir. Calistirilamadiysa
 nedenini `SESSION_BRIEF.md` ve final cevapta belirt.

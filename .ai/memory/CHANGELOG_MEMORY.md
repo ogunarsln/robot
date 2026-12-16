@@ -3,6 +3,14 @@
 Yeni girisleri en uste ekle. Eski ve uzun detaylari `CHANGELOG_ARCHIVE.md`
 dosyasina tasi.
 
+## 2026-12-16 - ACS jog dinamikleri
+
+- ACS temel ekrani hiz, ivme ve jerk icin PLC eksen limitlerine uygulanan faktorleri ve maks eklem hareketini gosterir.
+- ACS'de yaniltici mm/s ve mm/s2 temel alanlari kaldirildi; eski yol parametreleri PLC'de degistirilmedi.
+- Faktor slider girislerinde 0 yasaklandi; CODESYS gecerlilik araligi 0 < faktor <= 1 korunur.
+- PLC proje arsivindeki 50/500/500/10000 ve 0.2 varsayilanlari incelendi; bunlar fiziksel eksen limitlerinin dogrulandigi anlamina gelmez.
+- Kaydiricilarin value degisiminden panel ozelligine geri yazmasi kaldirildi; sayfa yeniden acilisinda parametreler korunur. Cihazda onceki 0.20 faktorler ve 5.0 derece mesafe yeniden ayarlanip tekrar acilisla dogrulandi.
+
 ## 2026-12-16 - Tum koordinatlarda 3D gorunum
 
 - 3D robot ACS disinda da gorunur. Son ACS eklem acilari varsa son durus; yoksa sematik sifir durusu gosterilir.
