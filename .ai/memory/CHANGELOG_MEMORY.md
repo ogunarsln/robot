@@ -7,6 +7,7 @@ dosyasina tasi.
 
 - Linux EV_KEY value=2 tekrar olaylari jog release olarak PLC'ye iletiliyordu; tekrarlar artik yok sayiliyor, basili tutma durumu ilk press ile release arasinda korunuyor.
 - PLC SMC_GroupJog2 MaxAngularDistance sinirinin de tek basista hareket mesafesini sinirladigi belirlendi; PLC projesi bu degisiklikte degistirilmedi ve fiziksel hareket testi yapilmadi.
+- ARM64 Docker build basarili; binary pendant cihaza yuklenip servis active/0 restart ve OPC UA Activated dogrulandi.
 
 ## 2026-12-16 - ACS temel yol dinamikleri geri alindi
 

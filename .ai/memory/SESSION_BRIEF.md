@@ -5,7 +5,7 @@
 
 ## Aktif Durum
 
-2026-12-16: Fiziksel jog tusu basili tutulurken Linux EV_KEY value=2 auto-repeat olayi yanlislikla release sayiliyordu; MatrixKeysMonitor tekrar olaylarini yok sayacak sekilde duzeltildi. PLC tarafindaki SMC_GroupJog2 MaxAngularDistance=5 derece de tek basista erisilebilecek acisal mesafeyi sinirlar; surekli hareket beklentisi icin ayri degerlendirme gerekir.
+2026-12-16: Fiziksel jog tusu basili tutulurken Linux EV_KEY value=2 auto-repeat olayi yanlislikla release sayiliyordu; MatrixKeysMonitor tekrar olaylarini yok sayacak sekilde duzeltildi. ARM64 build ve pendant deploy basarili; servis active, 0 restart, OPC UA Activated. Fiziksel jog hareket testi yapilmadi. PLC tarafindaki SMC_GroupJog2 MaxAngularDistance=5 derece de tek basista erisilebilecek acisal mesafeyi sinirlar; surekli hareket beklentisi icin ayri degerlendirme gerekir.
 
 2026-12-16: Kullanici ACS'de yol hiz/ivme/yavaslama/jerk alanlarinin Temel'de kalmasini istedi. Temel sekme bu dort yol parametresi ve maks eklem hareketini gosterir; Gelişmiş sekme hiz/ivme/jerk faktorleri ve halt yavaslamayi gosterir. ARM64 build, cihaz deploy, her iki sekmenin ekran goruntusu ve servis active dogrulandi. Hareket komutu verilmedi; canli maks eklem hareketi 5 derece.
 
