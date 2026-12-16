@@ -3,7 +3,13 @@
 Yeni girisleri en uste ekle. Eski ve uzun detaylari `CHANGELOG_ARCHIVE.md`
 dosyasina tasi.
 
+## 2026-12-16 - Fiziksel jog tusu auto-repeat duzeltmesi
+
+- Linux EV_KEY value=2 tekrar olaylari jog release olarak PLC'ye iletiliyordu; tekrarlar artik yok sayiliyor, basili tutma durumu ilk press ile release arasinda korunuyor.
+- PLC SMC_GroupJog2 MaxAngularDistance sinirinin de tek basista hareket mesafesini sinirladigi belirlendi; PLC projesi bu degisiklikte degistirilmedi ve fiziksel hareket testi yapilmadi.
+
 ## 2026-12-16 - ACS temel yol dinamikleri geri alindi
+
 
 - Kullanici istegiyle ACS Temel sekmesine Yol hizi, Yol ivmesi, Yol yavaslamasi ve Yol jerk geri alindi; besinci satir maks eklem hareketi.
 - ACS Gelişmiş sekme eksen hiz/ivme/jerk faktorleri ve halt yavaslamayi gosterir.

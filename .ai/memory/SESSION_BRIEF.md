@@ -5,6 +5,8 @@
 
 ## Aktif Durum
 
+2026-12-16: Fiziksel jog tusu basili tutulurken Linux EV_KEY value=2 auto-repeat olayi yanlislikla release sayiliyordu; MatrixKeysMonitor tekrar olaylarini yok sayacak sekilde duzeltildi. PLC tarafindaki SMC_GroupJog2 MaxAngularDistance=5 derece de tek basista erisilebilecek acisal mesafeyi sinirlar; surekli hareket beklentisi icin ayri degerlendirme gerekir.
+
 2026-12-16: Kullanici ACS'de yol hiz/ivme/yavaslama/jerk alanlarinin Temel'de kalmasini istedi. Temel sekme bu dort yol parametresi ve maks eklem hareketini gosterir; Gelişmiş sekme hiz/ivme/jerk faktorleri ve halt yavaslamayi gosterir. ARM64 build, cihaz deploy, her iki sekmenin ekran goruntusu ve servis active dogrulandi. Hareket komutu verilmedi; canli maks eklem hareketi 5 derece.
 
 2026-12-16: ACS Gelişmiş ekraninda eski Yol hizi/ivmesi/yavaslamasi, Yol jerk ve Halt yavaslama erisimi geri geldi; temel ekranda eksen faktorleri kaldi. Cihazda build/deploy ve ekran goruntusu dogrulandi. Uygulama restart sonrasi MaxAngularDistance PLC varsayilani 45 dereceye dondu; canli deger tekrar 5 dereceye ayarlandi. Kalici varsayilan PLC projesinde henuz degistirilmedi, PLC hareket komutu verilmedi.

@@ -31,6 +31,8 @@
 
 ## Build ve Test Kurali
 
+- Fiziksel jog tuslari basili tutulurken EV_KEY auto-repeat (value=2) olaylari PLC jog bitini birakilmis durumuna cevirmemeli; yalnizca value=1 basma ve value=0 birakma olaylari aktarilir.
+
 - Build: `Ekran/scripts/build/docker-build.sh`
 - Run: `build-host/smb_q6r`
 - Host build: `Ekran/scripts/build/host-build.sh`

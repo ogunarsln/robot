@@ -83,6 +83,10 @@ void MatrixKeysMonitor::onReadable()
         const auto n = ::read(fd_, &ev, sizeof(ev));
         if (n != static_cast<ssize_t>(sizeof(ev))) break;
         if (ev.type != EV_KEY) continue;
+        // A held key generates value=2 auto-repeat events. Jog is a
+        // press/hold/release signal, so repeats must not become releases.
+        if (ev.value == 2) continue;
+        if (ev.value != 0 && ev.value != 1) continue;
 
         lastCode_    = ev.code;
         lastPressed_ = ev.value == 1;
