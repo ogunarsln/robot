@@ -18,6 +18,12 @@ Rectangle {
     signal jogReleased(string axis, int direction)
     signal parameterEdited(string parameter, real value)
 
+    function axisLabel(axis) {
+        if (coordinateSystem !== "ACS") return axis
+        return ({ "X": "J1", "Y": "J2", "Z": "J3",
+                  "A": "J4", "B": "J5", "C": "J6" })[axis]
+    }
+
     color: "#ffffff"
     radius: 12
     border.color: "#d8dee8"
@@ -87,7 +93,7 @@ Rectangle {
                                     }
                                     Text {
                                         anchors.centerIn: parent
-                                        text: axisName + (jogDirection < 0 ? "−" : "+")
+                                        text: panel.axisLabel(axisName) + (jogDirection < 0 ? "−" : "+")
                                         font.pixelSize: 24; font.bold: true
                                         color: jogArea.pressed ? "#ffffff" : "#172033"
                                     }

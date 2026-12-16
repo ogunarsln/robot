@@ -27,14 +27,17 @@ Rectangle {
 
     readonly property string currentPositionNode: "ns=4;s=|var|MAT LC-C07.Application.PLC_PRG.CurrentPosition.v"
 
-    // Six live joint angles in degrees, sourced from CurrentPosition.v[0..5].
-    property var robotJointAngles: [0, 0, 0, 0, 0, 0]
+    // GroupJog2.CurrentPosition is expressed in the selected coordinate system.
+    // Its six values are joint angles only in ACS.
+    property var positionValues: [0, 0, 0, 0, 0, 0]
     property bool robotDataLive: false
     property bool simulationRunning: false
     property int simulationStep: -1
     property var alarmEvents: []
     property string selectedCoordinateSystem: "ACS"
     signal coordinateSystemRequested(string system)
+
+    onSelectedCoordinateSystemChanged: robotDataLive = false
 
     function subscribeCurrentPosition() {
         if (diag.plcState === "Connected")
@@ -46,14 +49,13 @@ Rectangle {
     Connections {
         target: diag
         function onPlcStateChanged() {
-            page.robotDataLive = diag.plcState === "Connected"
-                                     && diag.plcValues[page.currentPositionNode] !== undefined
+            page.robotDataLive = false
             page.subscribeCurrentPosition()
         }
         function onPlcValueChanged(nodeId, value) {
             if (nodeId !== page.currentPositionNode || !value || value.length < 6)
                 return
-            page.robotJointAngles = [Number(value[0]), Number(value[1]),
+            page.positionValues = [Number(value[0]), Number(value[1]),
                                      Number(value[2]), Number(value[3]),
                                      Number(value[4]), Number(value[5])]
             page.robotDataLive = true
@@ -98,19 +100,10 @@ Rectangle {
                 simulationRunning = false
                 activeProgramState = "TAMAMLANDI"
                 activeProgramLine = -1
-                robotJointAngles = [0, 0, 0, 0, 0, 0]
                 return
             }
             activeProgramLine = simulationStep
             var p = simulationStep
-            robotJointAngles = [
-                -32 + p * 14,
-                18 * Math.sin(p * 0.9),
-                -24 * Math.sin(p * 0.65),
-                12 * Math.cos(p * 0.8),
-                16 * Math.sin(p * 0.55),
-                p * 18
-            ]
         }
     }
 

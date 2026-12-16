@@ -35,7 +35,7 @@
 - Run: `build-host/smb_q6r`
 - Host build: `Ekran/scripts/build/host-build.sh`
 - Test: Ayri otomatik test paketi henuz yok; host veya ARM64 build ile dogrula.
-- Son build/test: ARM64 RelWithDebInfo build/deploy, tek user service, tum HW aygitlari gercek modda, backlight yazma ve OPC UA Activated basarili (2026-09-30). PLC 192.168.1.2:4840; dogrulanmis servo feedback PLC_PRG.pw.Status. Fiziksel tus/mod/deadman gecisleri ve reboot henuz test edilmedi.
+- Son build/test: 2026-12-16 ARM64 RelWithDebInfo build ve pendant deploy basarili. ACS/MCS/WCS/TCS konum etiketleri cihaz ekraninda dogrulandi; servis active, OPC UA Activated ve yeni QML hatasi yok. PLC hareket komutu verilmedi. Gercek J1-J6 degerlerinin tum modlarda ayri gosterimi PLC sembollerini bekliyor.
 
 Her anlamli degisiklikten sonra uygun build/test calistir. Calistirilamadiysa
 nedenini `SESSION_BRIEF.md` ve final cevapta belirt.

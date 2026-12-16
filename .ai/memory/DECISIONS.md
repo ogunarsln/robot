@@ -2,6 +2,12 @@
 
 Yeni teknik kararlar en uste eklenir.
 
+## 2026-12-16 - Koordinat verisi eklem acisi degildir
+
+- `PLC_PRG.CurrentPosition.v`, `GroupJog2.CurrentPosition` cikisidir ve `iCoordSystem` secimine gore yorumlanir.
+- ACS disinda bu alti deger eklem acisi olarak etiketlenmez veya 3D eklem modeline aktarilmaz.
+- Tum modlarda gercek J1-J6 gostermek icin PLC tarafindan yayinlanan, koordinat seciminden bagimsiz gercek eksen pozisyonlari gerekir. Sembol adresleri dogrulanmadan tahmin edilmez.
+
 ## 2026-09-30 - Servo geri bildirimi canli PLC sembolunden okunur
 
 - User service Qt 5.15.10 kutuphane/plugin/QML ve xcb_egl ortamlarini acik tanimlar; erken acilista XFCE ortam aktarimi gelmeden sistem Qt'sine dususu onler.

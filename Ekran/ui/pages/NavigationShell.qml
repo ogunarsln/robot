@@ -189,8 +189,9 @@ Rectangle {
         anchors.bottom: parent.bottom; anchors.bottomMargin: 80
         z: 10
         visible: shell.currentPage === "home" || shell.currentPage === "jog"
-        jointAngles: homeLoader.item ? homeLoader.item.robotJointAngles
-                                     : [0, 0, 0, 0, 0, 0]
+        positionValues: homeLoader.item ? homeLoader.item.positionValues
+                                        : [0, 0, 0, 0, 0, 0]
+        coordinateSystem: shell.selectedCoordinateSystem
         live: homeLoader.item ? homeLoader.item.robotDataLive : false
         toolAxesVisible: shell.selectedCoordinateSystem === "TCS"
     }

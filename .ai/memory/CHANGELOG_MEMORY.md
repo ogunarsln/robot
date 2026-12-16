@@ -3,6 +3,14 @@
 Yeni girisleri en uste ekle. Eski ve uzun detaylari `CHANGELOG_ARCHIVE.md`
 dosyasina tasi.
 
+## 2026-12-16 - Koordinat gorunumunde birimler ve kaynak ayrimi
+
+- `CurrentPosition.v` degerleri secili koordinat sistemine gore etiketlenir: ACS J1-J6 derece; MCS/WCS/TCS X/Y/Z mm, A/B/C derece.
+- ACS disindaki kartezyen degerler 3D robotun eklem acisi olarak kullanilmaz. Baglanti veya yeni koordinat verisi beklenirken --- gosterilir.
+- ACS modundaki JOG dugmeleri J1-J6 olarak etiketlenir; PLC'ye giden eksen indeksleri degismez.
+- ARM64 build ve cihazda dort koordinat modunun ekrani dogrulandi. PLC hareket komutu verilmedi.
+- PLC'de alti gercek eksen pozisyonunun ayri OPC UA sembolleri henuz bulunmadigindan tum modlarda surekli J1-J6 gosterimi bekliyor.
+
 ## 2026-09-30 - Pendant yeniden kurulum ve servo feedback
 
 - Kullanici her proje guncellemesinin GitHub'a commit/push edilmesini istedi; kalici tercih RULES ve SESSION_BRIEF'e kaydedildi. Biriken kaynak, UI/PLC ve deploy degisiklikleri GitHub kaydina dahil edildi.

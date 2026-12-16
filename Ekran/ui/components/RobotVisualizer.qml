@@ -4,7 +4,10 @@ import SMB.Robot 1.0
 Rectangle {
     id: robot
 
-    property var jointAngles: [0, 0, 0, 0, 0, 0]
+    property var positionValues: [0, 0, 0, 0, 0, 0]
+    property string coordinateSystem: "ACS"
+    readonly property var jointAngles: coordinateSystem === "ACS" && live
+                                       ? positionValues : [0, 0, 0, 0, 0, 0]
     property bool live: false
     property real cameraYaw: -28
     property real cameraPitch: 14
@@ -30,9 +33,23 @@ Rectangle {
     border.color: "#d8dee8"
     border.width: 1
 
+    function positionLabel(index) {
+        return coordinateSystem === "ACS" ? "J" + (index + 1)
+                                          : ["X", "Y", "Z", "A", "B", "C"][index]
+    }
+
+    function positionText(index) {
+        if (!live || !positionValues || positionValues.length <= index)
+            return "---"
+        var value = Number(positionValues[index])
+        if (!isFinite(value)) return "---"
+        var unit = coordinateSystem === "ACS" || index >= 3 ? "°" : " mm"
+        return value.toFixed(1) + unit
+    }
+
     function angle(index) {
-        if (!jointAngles || jointAngles.length <= index || isNaN(Number(jointAngles[index]))) return 0
-        return Number(jointAngles[index])
+        return jointAngles && jointAngles.length > index
+                ? Number(jointAngles[index]) : 0
     }
 
     Item {
@@ -106,6 +123,7 @@ Rectangle {
 
     Robot3DView {
         id: meshRobot
+        visible: robot.coordinateSystem === "ACS" && robot.live
         anchors.left: parent.left; anchors.right: parent.right
         anchors.top: parent.top; anchors.bottom: jointStrip.top
         anchors.margins: 1
@@ -149,6 +167,18 @@ Rectangle {
                 wheel.accepted = true
             }
         }
+    }
+
+    Text {
+        anchors.centerIn: meshRobot
+        visible: !meshRobot.visible
+        width: meshRobot.width - 48
+        horizontalAlignment: Text.AlignHCenter
+        wrapMode: Text.WordWrap
+        text: !robot.live ? "PLC konumu bekleniyor"
+                          : "3D eklem görünümü yalnızca ACS konumunda gösterilir"
+        font.pixelSize: 18
+        color: "#64748b"
     }
 
     Item {
@@ -337,8 +367,8 @@ Rectangle {
                     color: "#ffffff"; border.color: "#d8dee8"
                     Column {
                         anchors.centerIn: parent; spacing: 3
-                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "J" + (index + 1); font.pixelSize: 10; font.bold: true; color: "#64748b" }
-                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: robot.angle(index).toFixed(1) + "°"; font.pixelSize: 13; font.bold: true; color: "#1e293b" }
+                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: robot.positionLabel(index); font.pixelSize: 10; font.bold: true; color: "#64748b" }
+                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: robot.positionText(index); font.pixelSize: 13; font.bold: true; color: "#1e293b" }
                     }
                 }
             }
