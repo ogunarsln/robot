@@ -5,6 +5,8 @@
 
 ## Aktif Durum
 
+2026-12-16: Kullanici 6DOF_Kin_Robot_23072026/Robotics_Jogging_2.project dosyasini guncel PLC projesi olarak dogruladi. PLC/Projects/Robotics_Jogging_2.project altina kopyalandi; SHA-256 ayniligi dogrulandi. Yalnizca dosya arsivleme yapildigi icin build/cihaz testi calistirilmadi.
+
 Kullanici tercihi (2026-09-30): Her tamamlanan proje guncellemesini dogrulama sonrasi commit ve push ile https://github.com/ogunarsln/robot.git reposuna kaydet; yeniden onay isteme. Ayrinti: .ai/RULES.md GitHub Kaydi.
 
 **Faz 2 - PLC haberlesmesi (aktif, kismen tamamlandi)**
